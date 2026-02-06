@@ -11,8 +11,15 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        $middleware->web();
+
+        $middleware->alias([
+            'auth'      => \App\Http\Middleware\Authenticate::class,
+            'guest'     => \App\Http\Middleware\RedirectIfAuthenticated::class,
+            'userAkses' => \App\Http\Middleware\UserAkses::class,
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //
-    })->create();
+    })
+    ->create();
