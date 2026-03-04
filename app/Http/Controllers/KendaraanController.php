@@ -43,7 +43,7 @@ class KendaraanController extends Controller
             'harga' => $request->harga
         ]);
 
-        return redirect('/kendaraan');
+        return redirect('/kendaraan')->with('success', "Data kendaraan berhasil ditambahkan!");
     }
 
     /**
@@ -70,7 +70,7 @@ class KendaraanController extends Controller
     {
         $kendaraan = Kendaraan::find($id);
         $kendaraan->fill($request->all())->update();
-        return redirect('kendaraan');
+        return redirect('kendaraan')->with('success', "Data kendaraan dengan ID $id berhasil diubah!");
     }
 
     /**
@@ -79,6 +79,6 @@ class KendaraanController extends Controller
     public function destroy(string $id)
     {
         $kendaraan = Kendaraan::find($id)->delete();
-        return redirect('kendaraan');
+        return redirect('kendaraan')->with('success', "Data kendaraan dengan ID $id berhasil dihapus!");
     }
 }

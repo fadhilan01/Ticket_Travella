@@ -28,7 +28,7 @@
     </div>
 
     <div class="flex-auto p-6">
-        <form action="{{ url('/jadwal/store') }}" method="POST">
+        <form id="createForm" action="{{ url('/jadwal/store') }}" method="POST">
             @csrf
 
             <div class="mb-4">
@@ -115,7 +115,7 @@
 
             <div class="flex justify-end space-x-2">
             <a href="{{ url('/jadwal') }}" class="mr-2 px-4 py-2 text-xs font-bold text-white bg-slate-500 rounded-lg">Kembali</a>
-            <button type="submit" class="px-4 py-2 text-xs font-bold text-white bg-blue-500 rounded-lg">Simpan</button>
+            <button id="submitBtn" type="button" class="px-4 py-2 text-xs font-bold text-white bg-blue-500 rounded-lg">Simpan</button>
             </div>
 
         </form>
@@ -167,7 +167,72 @@
     hitungTotal();
     });
 </script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.getElementById('createForm');
+    const submitBtn = document.getElementById('submitBtn');
 
+    submitBtn.addEventListener('click', function() {
+        Swal.fire({
+            title: 'Apakah Anda yakin ingin menambahkan jadwal?',
+            icon: 'question',
+            showCancelButton: true,
+            confirmButtonText: 'Ya, Tambah',
+            cancelButtonText: 'Batal',
+            reverseButtons: true,
+            buttonsStyling: false,
+            customClass: {
+                confirmButton: 'swal2-confirm-save',
+                cancelButton: 'swal2-cancel-save'
+            }
+        }).then((result) => {
+            if(result.isConfirmed){
+                Swal.fire({
+                    title: 'Menyimpan...',
+                    allowOutsideClick: false,
+                    didOpen: () => Swal.showLoading()
+                });
+
+                setTimeout(() => form.submit(), 100);
+            }
+        });
+    });
+});
+</script>
+
+
+<style>
+.swal2-confirm-save {
+    background-color: #32ca6a;
+    color: white;
+    font-weight: bold;
+    margin-left: 8px;
+    border-radius: 8px;
+    padding: 8px 20px;
+    border: none;
+    box-shadow: 0 3px 6px rgba(47, 252, 190, 0.648);
+    transition: 0.2s;
+}
+.swal2-confirm-save:hover {
+    background-color: #1cb376;
+    transform: scale(1.05);
+}
+.swal2-cancel-save {
+    background-color: #6B7280;
+    color: white;
+    font-weight: bold;
+    border-radius: 8px;
+    padding: 8px 20px;
+    border: none;
+    box-shadow: 0 3px 6px rgba(107, 114, 128, 0.4);
+    transition: 0.2s;
+}
+.swal2-cancel-save:hover {
+    background-color: #5A6268;
+    transform: scale(1.05);
+}
+</style>
 
 
 @endsection

@@ -68,7 +68,8 @@ class RuteController extends Controller
     {
         $rute = Rute::find($id);
         $rute->fill($request->all())->update();
-        return redirect('rute');
+
+        return redirect('rute')->with('success', "Data rute dengan ID $id berhasil diperbarui!");
     }
 
     /**
@@ -77,7 +78,7 @@ class RuteController extends Controller
     public function destroy(string $id)
     {
         $rute = Rute::find($id)->delete();
-        return redirect('rute');
+        return redirect('rute')->with('success', "Data rute dengan ID $id berhasil dihapus!");
     }
 
 

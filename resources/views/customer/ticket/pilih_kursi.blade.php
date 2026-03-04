@@ -236,7 +236,7 @@
         @if(str_contains($type,'ekonomi'))
         <div class="hiace-commuter">
             @foreach($kursi as $k)
-                <div class="seat {{ $k->status }} c{{ $k->nomor_kursi }}" data-seat="{{ $k->nomor_kursi }}" data-harga="{{ $totalHarga }}">
+                <div class="seat {{ $k->status }} c{{ $k->nomor_kursi }}" data-seat="{{ $k->nomor_kursi }}" data-harga="{{ $jadwal->total_harga }}">
                     <i class="bi bi-archive"></i> {{ $k->nomor_kursi }}
                     <div class="badge-rp">
                         <span>Rp. {{ number_format($jadwal->total_harga, 0, ',', '.') }}</b></span>
@@ -249,7 +249,7 @@
         @elseif(str_contains($type,'bisnis'))
         <div class="hiace-premio">
             @foreach($kursi as $k)
-                <div class="seat {{ $k->status }} p{{ $k->nomor_kursi }}" data-seat="{{ $k->nomor_kursi }}" data-harga="{{ $totalHarga }}">
+                <div class="seat {{ $k->status }} p{{ $k->nomor_kursi }}" data-seat="{{ $k->nomor_kursi }}" data-harga="{{ $jadwal->total_harga }}">
                     <i class="bi bi-archive"></i> {{ $k->nomor_kursi }}
                     <div class="badge-rp">
                         <span>Rp. {{ number_format($jadwal->total_harga, 0, ',', '.') }}</b></span>
@@ -262,7 +262,7 @@
         @elseif(str_contains($type,'eksekutif'))
         <div class="hiace-luxury">
             @foreach($kursi as $k)
-                <div class="seat {{ $k->status }} l{{ $k->nomor_kursi }}" data-seat="{{ $k->nomor_kursi }}" data-harga="{{ $totalHarga }}">
+                <div class="seat {{ $k->status }} l{{ $k->nomor_kursi }}" data-seat="{{ $k->nomor_kursi }}" data-harga="{{ $jadwal->total_harga }}">
                     <i class="bi bi-archive"></i> {{ $k->nomor_kursi }}
                     <div class="badge-rp">
                         <span>Rp. {{ number_format($jadwal->total_harga, 0, ',', '.') }}</b></span>
@@ -291,50 +291,58 @@
 </div>
 
 <script>
-document.addEventListener('DOMContentLoaded', function () {
-    const seats = document.querySelectorAll('.seat.kosong, .seat.dipilih');
-    const checkoutBtn = document.getElementById('checkoutBtn');
-    let selectedSeats = [];
+    document.addEventListener('DOMContentLoaded', function () {
+        const seats = document.querySelectorAll('.seat.kosong, .seat.dipilih');
+        const checkoutBtn = document.getElementById('checkoutBtn');
+        let selectedSeats = [];
 
-    seats.forEach(seat => {
-        seat.addEventListener('click', function() {
-            if (this.classList.contains('dipesan')) return;
+        seats.forEach(seat => {
+            seat.addEventListener('click', function() {
+                if (this.classList.contains('dipesan')) return;
 
-            const seatNumber = this.dataset.seat;
-            const total_harga = Number(this.dataset.harga);
+                const seatNumber = this.dataset.seat;
+                const total_harga = Number(this.dataset.harga);
 
-            if (this.classList.contains('dipilih')) {
-                this.classList.remove('dipilih');
-                selectedSeats = selectedSeats.filter(s => s.seat !== seatNumber);
-            } else {
-                if (selectedSeats.length >= 4) {
-                    alert("Maksimal hanya boleh memilih 4 kursi.");
-                    return;
+                if (this.classList.contains('dipilih')) {
+                    this.classList.remove('dipilih');
+                    selectedSeats = selectedSeats.filter(s => s.seat !== seatNumber);
+                } else {
+                    if (selectedSeats.length >= 4) {
+                        alert("Maksimal hanya boleh memilih 4 kursi.");
+                        return;
+                    }
+                    this.classList.add('dipilih');
+                    selectedSeats.push({ seat: seatNumber, total_harga });
                 }
-                this.classList.add('dipilih');
-                selectedSeats.push({ seat: seatNumber, total_harga });
-            }
 
-            checkoutBtn.disabled = selectedSeats.length === 0;
+                checkoutBtn.disabled = selectedSeats.length === 0;
 
-            if (selectedSeats.length > 0) {
-                const total = selectedSeats.reduce((sum, s) => sum + Number(s.total_harga), 0);
-                checkoutBtn.innerHTML = `Pesan Sekarang (Total: Rp ${total.toLocaleString('id-ID')}) <i class="fa fa-arrow-right ms-2"></i>`;
-            } else {
-                checkoutBtn.innerHTML = `Pesan Sekarang <i class="fa fa-arrow-right ms-2"></i>`;
-            }
+                if (selectedSeats.length > 0) {
+                    const total = selectedSeats.reduce((sum, s) => sum + Number(s.total_harga), 0);
+                    checkoutBtn.innerHTML = `Pesan Sekarang (Total: Rp ${total.toLocaleString('id-ID')}) <i class="fa fa-arrow-right ms-2"></i>`;
+                } else {
+                    checkoutBtn.innerHTML = `Pesan Sekarang <i class="fa fa-arrow-right ms-2"></i>`;
+                }
+            });
+        });
+
+        const baseUrl = "{{ route('customer.ticket.detail', $jadwal->id_jadwal) }}";
+
+        checkoutBtn.addEventListener('click', function() {
+            @if(!Auth::check())
+                // Kalau belum login, arahkan ke login dengan redirect ke halaman ini
+                const currentUrl = window.location.href;
+                window.location.href = "{{ route('login') }}?redirect=" + encodeURIComponent(currentUrl);
+            @else
+                // Kalau sudah login, lanjut ke detail tiket
+                if (selectedSeats.length > 0) {
+                    const seatQuery = selectedSeats.map(s => s.seat).join(',');
+                    window.location.href = baseUrl + `?seat=${seatQuery}`;
+                }
+            @endif
         });
     });
-
-    const baseUrl = "{{ route('customer.ticket.detail', $jadwal->id_jadwal) }}";
-
-    checkoutBtn.addEventListener('click', function() {
-        if (selectedSeats.length > 0) {
-            const seatQuery = selectedSeats.map(s => s.seat).join(',');
-            window.location.href = baseUrl + `?seat=${seatQuery}`;
-        }
-    });
-
-});
 </script>
+
+
 @endsection

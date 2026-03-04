@@ -49,7 +49,7 @@ class UserController extends Controller
             'role'     => $request->role,
         ]);
 
-        return redirect('/user');
+        return redirect('/user')->with('success', 'Data user berhasil ditambahkan!');
     }
 
     /**
@@ -85,7 +85,7 @@ class UserController extends Controller
 
         $user->save();
 
-        return redirect('/user')->with('success', 'User berhasil diperbarui.');
+        return redirect('/user')->with('success', ' Data user berhasil diperbarui.');
     }
 
     /**
@@ -94,6 +94,6 @@ class UserController extends Controller
     public function destroy(string $id)
     {
         $user = User::find($id)->delete();
-        return redirect('/user');
+        return redirect('/user')->with('success', 'Data user berhasil dihapus!');
     }
 }

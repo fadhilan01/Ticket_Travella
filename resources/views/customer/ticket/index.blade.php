@@ -107,13 +107,39 @@
     }
 
     @keyframes spin { to { transform: rotate(360deg); } }
+
+    .btn-riwayat {
+        background: rgba(255,255,255,0.15);
+        color: #fff;
+        border-radius: 10px;
+        padding: 10px 16px;
+        backdrop-filter: blur(6px);
+        border: 1px solid rgba(255,255,255,0.2);
+        transition: 0.25s;
+    }
+
+    .btn-riwayat:hover {
+        background: #facc15;
+        color: #000;
+        transform: translateY(-2px);
+    }
+
 </style>
 
 <div id="loadingOverlay">
     <div class="spinner"></div>
 </div>
 
-<div class="container" style="margin-top:120px; margin-bottom:80px;">
+<div class="container position-relative" style="margin-top:120px; margin-bottom:80px;">
+
+    <!-- Tombol Riwayat Tiket -->
+    <div style="position:absolute; top:-10px; right:0;">
+        <a href="{{ route('customer.ticket.riwayat') }}" class="btn btn-riwayat shadow-sm fw-semibold">
+            <i class="bi bi-clock-history me-1"></i>
+             Riwayat Tiket
+        </a>
+    </div>
+
     <h1 class="text-center fw-bold text-white mb-4">Pesan Tiket Travel</h1>
 
     <div class="card-custom">

@@ -19,9 +19,9 @@ class RedirectIfAuthenticated
     {
         if (Auth::check()) {
             if (Auth::user()->role === 'admin') {
-                return redirect('/admin/admin');
+                return redirect('/dashboard');
             } elseif (Auth::user()->role === 'customer') {
-                return redirect('/admin/customer');
+                return redirect('/customer');
             }
 
             return redirect('/admin');

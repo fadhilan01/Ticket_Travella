@@ -137,47 +137,71 @@
                     </div>
                 </section>
 
-                <section class="py-5">
+
+                <section class="py-5 bg-white">
                     <div class="container">
+
                         <div class="text-center mb-5">
-                            <h6 class="text-primary fw-bold text-uppercase">Destinasi Populer</h6>
-                            <h2 class="fw-bold display-6">Tempat Terbaik Untuk Liburanmu</h2>
-                            <p class="text-muted">Jelajahi destinasi wisata terbaik dengan pemandangan memukau dan pengalaman yang tak terlupakan.</p>
+                            <h6 class="text-primary fw-bold text-uppercase">Fasilitas Armada</h6>
+                            <h2 class="fw-bold">Kenyamanan Dalam Setiap Perjalanan</h2>
+                            <p class="text-muted">Standar pelayanan premium untuk pengalaman terbaik Anda.</p>
                         </div>
 
                         <div class="row g-4">
+
                             <div class="col-lg-4 col-md-6">
-                                <div class="dest-card position-relative overflow-hidden rounded-4 shadow-sm">
-                                    <img src="{{ asset('asset_customer/img/destination-1.jpg') }}" class="img-fluid w-100" alt="">
-                                    <div class="dest-overlay d-flex flex-column justify-content-end p-4">
-                                        <h4 class="text-white fw-bold">Bali</h4>
-                                        <p class="text-white-50 small">Pulau dewata penuh magis</p>
-                                    </div>
+                                <div class="facility-item">
+                                    <i class="fa fa-chair" style="background-color: #8aff96b0"></i>
+                                    <h6>Reclining Seat</h6>
+                                    <p>Kursi ergonomis bisa direbahkan.</p>
                                 </div>
                             </div>
 
                             <div class="col-lg-4 col-md-6">
-                                <div class="dest-card position-relative overflow-hidden rounded-4 shadow-sm">
-                                    <img src="{{ asset('asset_customer/img/destination-3.jpg') }}" class="img-fluid w-100" alt="">
-                                    <div class="dest-overlay d-flex flex-column justify-content-end p-4">
-                                        <h4 class="text-white fw-bold">Yogyakarta</h4>
-                                        <p class="text-white-50 small">Kota budaya dan sejarah</p>
-                                    </div>
+                                <div class="facility-item">
+                                    <i class="fa fa-snowflake" style="background-color: #ff8affb0"></i>
+                                    <h6>Full AC</h6>
+                                    <p>Suhu dingin merata di kabin.</p>
                                 </div>
                             </div>
 
                             <div class="col-lg-4 col-md-6">
-                                <div class="dest-card position-relative overflow-hidden rounded-4 shadow-sm">
-                                    <img src="{{ asset('asset_customer/img/destination-3.jpg') }}" class="img-fluid w-100" alt="">
-                                    <div class="dest-overlay d-flex flex-column justify-content-end p-4">
-                                        <h4 class="text-white fw-bold">Lombok</h4>
-                                        <p class="text-white-50 small">Eksotisme Gili dan pantai</p>
-                                    </div>
+                                <div class="facility-item">
+                                    <i class="fa fa-plug" style="background-color: #ea7c7caf"></i>
+                                    <h6>USB Charge</h6>
+                                    <p>Port charger di setiap kursi.</p>
                                 </div>
                             </div>
+
+                            <div class="col-lg-4 col-md-6">
+                                <div class="facility-item">
+                                    <i class="fa fa-suitcase" style="background-color: #f9ff8aac"></i>
+                                    <h6>Bagasi Barang</h6>
+                                    <p>Ruang bagasi aman & luas.</p>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-4 col-md-6">
+                                <div class="facility-item">
+                                    <i class="fa fa-broom" style="background-color:rgba(255, 195, 117, 0.674);"></i>
+                                    <h6>Clean Trip</h6>
+                                    <p>Armada bersih & steril.</p>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-4 col-md-6">
+                                <div class="facility-item">
+                                    <i class="fa fa-water" style="background-color: rgba(127, 255, 212, 0.696)"></i>
+                                    <h6>Free mineral water</h6>
+                                    <p>Minum gratis setiap trip.</p>
+                                </div>
+                            </div>
+                            
                         </div>
+
                     </div>
                 </section>
+
 
                 <section class="py-5 bg-light">
                     <div class="container">
@@ -195,7 +219,9 @@
                                 </p>
 
                                 <div class="mt-4">
-                                    <a href="#" class="btn btn-primary px-4 py-3 rounded-pill fw-bold">Pelajari Lebih Lanjut</a>
+                                    <a href="{{ route('customer.about.index') }}" class="btn-clean">
+                                        Pelajari Lebih Lanjut →
+                                    </a>
                                 </div>
                             </div>
                         </div>
@@ -204,6 +230,93 @@
         </div>
 
         <style>
+            .btn-clean {
+                display: inline-block;
+                padding: 14px 35px;
+                border-radius: 50px;
+                background-color: rgb(47, 120, 255);
+                color: #ffffff;
+                font-weight: 600;
+                text-decoration: none;
+                transition: all .3s ease;
+            }
+
+            .btn-clean:hover {
+                background: #104390;
+                color: #9f9e9e;
+                transform: translateY(-3px);
+            }
+            .facility-item {
+                text-align: center;
+                padding: 30px 20px;
+                border-radius: 15px;
+                background: #fff;
+                border: 1px solid #e5e7eb;
+                box-shadow: 0 10px 20px #13367b59;
+                transition: all .3s ease;
+            }
+
+            .facility-item i {
+                font-size: 28px;
+                color: #0d6efd;
+                margin-bottom: 15px;
+            }
+
+            .facility-item h6 {
+                font-weight: 600;
+                margin-bottom: 8px;
+            }
+
+            .facility-item p {
+                font-size: 14px;
+                color: #6c757d;
+                margin-bottom: 0;
+            }
+
+            .facility-item:hover {
+                transform: translateY(-6px);
+                box-shadow: 0 15px 30px rgba(52, 117, 213, 0.442);
+            }
+
+            .facility-item {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .facility-item i {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+
+                width: 55px;
+                height: 55px;
+
+                color: rgb(40, 92, 226);
+                font-size: 22px;
+                border-radius: 15px;
+                background: #f8f9fa;
+
+                transition: transform .4s ease;
+            }
+
+            .facility-item:hover i {
+                transform: rotate(15deg) scale(1.1);
+                transition: transform .4s cubic-bezier(0.25, 1, 0.5, 1);
+            }   
+
+            .service-card i {
+                transition: transform .4s ease;
+            }
+
+            .service-card:hover i {
+                transform: rotate(15deg) scale(1.1);
+                transition: transform .4s cubic-bezier(0.25, 1, 0.5, 1);
+            }   
+
+
+
+
             .service-card {
                 transition: .3s ease;
                 border: 1px solid transparent;

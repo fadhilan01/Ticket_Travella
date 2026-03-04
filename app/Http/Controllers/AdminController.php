@@ -17,10 +17,9 @@ class AdminController extends Controller
     {
         return view('template.layout_admin');
     }
-    function customer()
+    public function customer()
     {
-        echo "Halo, Selamat DAtang customer";
-        echo "<h1>" . Auth::user()->name . "</h1>";
-        echo "<a href='/logout'> Logoutt >></a>";
+        return view('template.layout_customer');
+
     }
 }

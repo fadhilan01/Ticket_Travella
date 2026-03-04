@@ -54,7 +54,7 @@ class Titik_Jemput_TurunController extends Controller
             'alamat'      => $request->alamat,
         ]);
 
-        return redirect('/titik_jemput_turun');
+        return redirect('/titik_jemput_turun')->with('success', 'Data Titik Jemput dan Turun berhasil ditambahkan.');
     }
 
     /**
@@ -95,7 +95,7 @@ class Titik_Jemput_TurunController extends Controller
             'alamat'      => $request->alamat,
         ]);
 
-        return redirect('/titik_jemput_turun');
+        return redirect('/titik_jemput_turun')->with('success', 'Data Titik Jemput dan Turun berhasil diperbarui.');
     }
 
     /**
@@ -106,6 +106,6 @@ class Titik_Jemput_TurunController extends Controller
         $titik_jemput_turun = Titik_Jemput_Turun::findOrFail($id);
         $titik_jemput_turun->delete();
 
-        return redirect('/titik_jemput_turun');
+        return redirect('/titik_jemput_turun')->with('success', 'Data Titik Jemput dan Turun berhasil dihapus.');
     }
 }

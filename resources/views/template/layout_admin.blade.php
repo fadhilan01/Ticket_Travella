@@ -41,7 +41,10 @@
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
 
   </head>
 
@@ -52,9 +55,9 @@
       <div class="h-19">
         <i class="absolute top-0 right-0 p-4 opacity-50 cursor-pointer fas fa-times dark:text-white text-slate-400 xl:hidden" sidenav-close></i>
         <a class="block px-8 py-6 m-0 text-sm whitespace-nowrap dark:text-white text-slate-700" target="_blank">
-          <img src="{{ asset('assets_admin/img/frrl.ico') }}" class="inline h-full max-w-full transition-all duration-200 dark:hidden ease-nav-brand max-h-8" style="border-radius: 20px;" alt="main_logo" />
-          <img src="{{ asset('assets_admin/img/frrl.ico') }}" class="hidden h-full max-w-full transition-all duration-200 dark:inline ease-nav-brand max-h-8" style="border-radius: 20px;" alt="main_logo" />
-          <span class="ml-1 font-semibold transition-all duration-200 ease-nav-brand">DasArgon hboard 2</span>
+          <img src="{{ asset('asset_customer/img/logo_travel.png') }}" class="inline h-full max-w-full transition-all duration-200 dark:hidden ease-nav-brand max-h-8" style="border-radius: 20px;" alt="main_logo" />
+          <img src="{{ asset('asset_customer/img/logo_travel.png') }}" class="hidden h-full max-w-full transition-all duration-200 dark:inline ease-nav-brand max-h-8" style="border-radius: 20px;" alt="main_logo" />
+          <span class="ml-1 font-semibold transition-all duration-200 ease-nav-brand">Admin Ticket Travel</span>
         </a>
       </div>
 
@@ -63,7 +66,7 @@
       <div class="items-center block w-auto max-h-screen overflow-auto h-100 grow basis-full">
         <ul class="flex flex-col pl-0 mb-0">
           <li class="mt-0.5 w-full">
-            <a class="py-2.7 bg-blue-500/13 dark:text-white dark:opacity-80 text-sm ease-nav-brand my-0 mx-2 flex items-center whitespace-nowrap rounded-lg px-4 font-semibold text-slate-700 transition-colors" href="./pages/dashboard.html">
+            <a class="py-2.7 bg-blue-500/13 dark:text-white dark:opacity-80 text-sm ease-nav-brand my-0 mx-2 flex items-center whitespace-nowrap rounded-lg px-4 font-semibold text-slate-700 transition-colors" href="{{ url('/dashboard') }}">
               <div class="mr-2 flex h-8 w-8 items-center justify-center rounded-lg bg-center stroke-0 text-center xl:p-2.5">
                 <i class="relative top-0 text-sm leading-normal text-blue-500 ni ni-tv-2"></i>
               </div>
@@ -72,7 +75,10 @@
           </li>
 
           <li class="mt-0.5 w-full">
-            <a class=" dark:text-white dark:opacity-80 py-2.7 text-sm ease-nav-brand my-0 mx-2 flex items-center whitespace-nowrap px-4 transition-colors" href="{{ url('/user') }}">
+            <a href="{{ url('/user') }}"
+            class="py-2.7 text-sm ease-nav-brand my-0 mx-2 flex items-center whitespace-nowrap px-4 transition-colors rounded-lg
+            hover:bg-blue-500/10 hover:text-blue-500
+            {{ request()->is('user*') ? 'bg-blue-500/13 text-blue-500 font-semibold' : 'text-slate-700 dark:text-white dark:opacity-80' }}">
               <div class="mr-2 flex h-8 w-8 items-center justify-center rounded-lg bg-center stroke-0 text-center xl:p-2.5">
                 <i class="relative top-0 text-sm leading-normal text-amber-500 ni ni-single-02"></i>
               </div>
@@ -81,7 +87,10 @@
           </li>
 
           <li class="mt-0.5 w-full">
-            <a class=" dark:text-white dark:opacity-80 py-2.7 text-sm ease-nav-brand my-0 mx-2 flex items-center whitespace-nowrap px-4 transition-colors" href="{{ url('/rute') }}">
+            <a href="{{ url('/rute') }}"
+              class="py-2.7 text-sm ease-nav-brand my-0 mx-2 flex items-center whitespace-nowrap px-4 transition-colors rounded-lg
+              hover:bg-blue-500/10 hover:text-blue-500
+              {{ request()->is('rute*') ? 'bg-blue-500/13 text-blue-500 font-semibold' : 'text-slate-700 dark:text-white dark:opacity-80' }}">
               <div class="mr-2 flex h-8 w-8 items-center justify-center rounded-lg bg-center stroke-0 text-center xl:p-2.5">
                 <i class="relative top-0 text-sm leading-normal text-orange-500 ni ni-map-big"></i>
               </div>
@@ -90,7 +99,10 @@
           </li>
 
           <li class="mt-0.5 w-full">
-            <a class=" dark:text-white dark:opacity-80 py-2.7 text-sm ease-nav-brand my-0 mx-2 flex items-center whitespace-nowrap px-4 transition-colors" href="{{ url('/kendaraan') }}">
+          <a href="{{ url('/kendaraan') }}"
+            class="py-2.7 text-sm ease-nav-brand my-0 mx-2 flex items-center whitespace-nowrap px-4 transition-colors rounded-lg
+            hover:bg-blue-500/10 hover:text-blue-500
+            {{ request()->is('kendaraan*') ? 'bg-blue-500/13 text-blue-500 font-semibold' : 'text-slate-700 dark:text-white dark:opacity-80' }}">
               <div class="mr-2 flex h-8 w-8 items-center justify-center rounded-lg bg-center stroke-0 text-center xl:p-2.5">
                 <i style="color: #10B981;" class="relative top-0 text-sm leading-normal ni ni-bus-front-12"></i>
               </div>
@@ -99,7 +111,10 @@
           </li>
 
           <li class="mt-0.5 w-full">
-            <a class=" dark:text-white dark:opacity-80 py-2.7 text-sm ease-nav-brand my-0 mx-2 flex items-center whitespace-nowrap px-4 transition-colors" href="{{ url('/jadwal') }}">
+            <a href="{{ url('/jadwal') }}"
+              class="py-2.7 text-sm ease-nav-brand my-0 mx-2 flex items-center whitespace-nowrap px-4 transition-colors rounded-lg
+              hover:bg-blue-500/10 hover:text-blue-500
+              {{ request()->is('jadwal*') ? 'bg-blue-500/13 text-blue-500 font-semibold' : 'text-slate-700 dark:text-white dark:opacity-80' }}">
               <div class="mr-2 flex h-8 w-8 items-center justify-center rounded-lg bg-center stroke-0 text-center xl:p-2.5">
                 <i style="color: #e2cc24;" class="relative top-0 text-sm leading-normal text-amber-500 ni ni-calendar-grid-58"></i>
               </div>
@@ -108,7 +123,10 @@
           </li>
           
           <li class="mt-0.5 w-full">
-            <a class=" dark:text-white dark:opacity-80 py-2.7 text-sm ease-nav-brand my-0 mx-2 flex items-center whitespace-nowrap px-4 transition-colors" href="{{ url('/titik_jemput_turun') }}">
+            <a href="{{ url('/titik_jemput_turun') }}"
+              class="py-2.7 text-sm ease-nav-brand my-0 mx-2 flex items-center whitespace-nowrap px-4 transition-colors rounded-lg
+              hover:bg-blue-500/10 hover:text-blue-500
+              {{ request()->is('titik_jemput_turun*') ? 'bg-blue-500/13 text-blue-500 font-semibold' : 'text-slate-700 dark:text-white dark:opacity-80' }}">
               <div class="mr-2 flex h-8 w-8 items-center justify-center rounded-lg bg-center stroke-0 text-center xl:p-2.5">
                 <i style="color: #249ce2;" class="relative top-0 text-sm leading-normal text-amber-500 ni ni-pin-3"></i>
               </div>
@@ -117,13 +135,51 @@
           </li>
 
           <li class="mt-0.5 w-full">
-            <a class=" dark:text-white dark:opacity-80 py-2.7 text-sm ease-nav-brand my-0 mx-2 flex items-center whitespace-nowrap px-4 transition-colors" href="{{ url('/pemesanan_tiket') }}">
+            <a href="{{ url('/pemesanan_tiket') }}"
+              class="py-2.7 text-sm ease-nav-brand my-0 mx-2 flex items-center whitespace-nowrap px-4 transition-colors rounded-lg
+              hover:bg-blue-500/10 hover:text-blue-500
+              {{ request()->is('pemesanan_tiket*') ? 'bg-blue-500/13 text-blue-500 font-semibold' : 'text-slate-700 dark:text-white dark:opacity-80' }}">
               <div class="mr-2 flex h-8 w-8 items-center justify-center rounded-lg bg-center stroke-0 text-center xl:p-2.5">
                 <i style="color: #ec4cac;" class="relative top-0 text-sm leading-normal text-amber-500 ni ni-app"></i>
               </div>
               <span class="ml-1 duration-300 opacity-100 pointer-events-none ease">Data Pemesanan</span>
             </a>
           </li>
+
+          <li class="mt-0.5 w-full">
+              <a href="{{ route('laporan.index') }}"
+                  class="py-2.7 text-sm ease-nav-brand my-0 mx-2 flex items-center whitespace-nowrap px-4 transition-colors rounded-lg
+                  hover:bg-blue-500/10 hover:text-blue-500
+                  {{ request()->routeIs('laporan.index') ? 'bg-blue-500/13 text-blue-500 font-semibold' : 'text-slate-700 dark:text-white dark:opacity-80' }}">
+
+                  <div class="mr-2 flex h-8 w-8 items-center justify-center rounded-lg">
+                      <i class="bi bi-file-bar-graph"></i>
+                  </div>
+
+                  <span class="ml-1">
+                      Laporan Tiket Bulanan
+                  </span>
+
+              </a>
+          </li>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
           @auth
           <li class="mt-0.5 w-full">
@@ -142,32 +198,53 @@
           @endauth
           <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
           <script>
-          function logoutConfirm(event) {
-              event.preventDefault();
+            function logoutConfirm(event) {
+                event.preventDefault();
 
-              Swal.fire({
-                  title: 'Keluar dari aplikasi?',
-                  text: "Pastikan Anda telah menyimpan semua data sebelum keluar.",
-                  icon: 'warning',
-                  showCancelButton: true,
-                  confirmButtonText: 'Ya, keluar!',
-                  cancelButtonText: 'Batal',
-                  reverseButtons: true,
-                  focusCancel: true,
-                  showLoaderOnConfirm: true,
-                  allowOutsideClick: () => !Swal.isLoading(),
-                  // gunakan opsi bawaan SweetAlert2 untuk tombol
-                  buttonsStyling: true,
-                  confirmButtonColor: '#e3342f', // merah profesional
-                  cancelButtonColor: '#6c757d',  // abu-abu profesional
-                  preConfirm: () => {
-                      document.getElementById('logout-form').submit();
-                  }
-              });
-          }
+                Swal.fire({
+                    title: 'Keluar dari aplikasi?',
+                    text: "Pastikan Anda telah menyimpan semua data sebelum keluar.",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonText: 'Ya, keluar!',
+                    cancelButtonText: 'Batal',
+                    reverseButtons: true
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        document.getElementById('logout-form').submit();
+                    }
+                });
+            }
           </script>
 
+          <style>
+            /* Tombol Confirm */
+            .swal2-confirm {
+                background-color: #e3342f !important;
+                color: #ffffff !important;
+                border: none !important;
+                padding: 8px 16px !important;
+                border-radius: 8px !important;
+            }
 
+            /* Tombol Cancel */
+            .swal2-cancel {
+                background-color: #6c757d !important;
+                color: #ffffff !important;
+                border: none !important;
+                padding: 8px 16px !important;
+                border-radius: 8px !important;
+            }
+
+            /* Hover effect */
+            .swal2-confirm:hover {
+                background-color: #cc1f1a !important;
+            }
+
+            .swal2-cancel:hover {
+                background-color: #5a6268 !important;
+            }
+          </style>
 
 
 

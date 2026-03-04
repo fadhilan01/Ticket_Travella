@@ -55,9 +55,22 @@
         <div class="row">
         @forelse($jadwals as $jadwal)
         <div class="col-md-6 col-sm-12 mb-4">
-            <a href="{{ route('customer.ticket.pilih_kursi', $jadwal->id_jadwal) }}" class="text-decoration-none">
-                <div class="jadwal-item p-3 bg-white rounded shadow-sm d-flex align-items-center ticket-card">
-                    <!-- isi jadwal seperti sebelumnya -->
+
+            @if($jadwal->jumlah_kursi_tersedia > 0)
+                {{-- Jika masih ada kursi, bisa diklik --}}
+                <a href="{{ route('customer.ticket.pilih_kursi', $jadwal->id_jadwal) }}" class="text-decoration-none">
+            @endif
+
+            <div class="jadwal-item p-3 bg-white rounded shadow-sm d-flex align-items-center ticket-card 
+                {{ $jadwal->jumlah_kursi_tersedia == 0 ? 'ticket-full' : '' }}">
+
+                {{-- STIKER FULL --}}
+                @if($jadwal->jumlah_kursi_tersedia == 0)
+                    <div class="badge-full">
+                        FULL
+                    </div>
+                @endif                    
+
                     <div class="jadwal-left text-white">
                         <div class="jam-title">
                             <i class="bi bi-alarm me-1"></i> JAM
@@ -101,13 +114,17 @@
                     </div>
                     <div class="jadwal-right text-center">
                         <div class="seat-badge">
-                            {{ $jadwal->sisa_kursi ?? $jadwal->kendaraan->jumlah_kursi }}
+                            {{ $jadwal->jumlah_kursi_tersedia }}
                         </div>
                         <small class="text-purple fw-bold">Seat tersedia</small>
                     </div>
                 </div>
-            </a>
-        </div>
+
+                @if($jadwal->jumlah_kursi_tersedia > 0)
+                    </a>
+                @endif
+
+            </div>
         @empty
             <div class="col-12 text-center py-5" style="margin-top: 100px;">
                 <i class="bi bi-exclamation-octagon-fill" style="font-size: 60px; color: #ff3907ac; margin-bottom: 20px;"></i>
@@ -123,7 +140,54 @@
 </section>
 
 <style>
-       .banner-overlay {
+    .ticket-full {
+        position: relative;
+        cursor: not-allowed;
+        overflow: hidden;
+    }
+
+    .ticket-full::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+            repeating-linear-gradient(
+                135deg,
+                rgba(255,255,255,0.15),
+                rgba(255,255,255,0.15) 10px,
+                rgba(0,0,0,0.05) 10px,
+                rgba(0,0,0,0.05) 20px
+            );
+        backdrop-filter: blur(2px);
+        z-index: 5;
+    }
+
+    .ticket-full * {
+        filter: grayscale(60%);
+    }
+
+    .ticket-full:hover {
+        transform: none !important;
+        box-shadow: none !important;
+        border: none !important;
+    }
+
+    .badge-full {
+        position: absolute;
+        top: 18px;
+        right: -40px;
+        background: linear-gradient(45deg, #dc3545, #ff6b6b);
+        color: white;
+        font-weight: bold;
+        font-size: 14px;
+        padding: 6px 50px;
+        transform: rotate(45deg);
+        letter-spacing: 2px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        z-index: 20;
+    }
+
+    .banner-overlay {
         position: absolute;
         inset: 0;
         background: rgba(0,0,0,0.35); 

@@ -7,6 +7,9 @@ use App\Models\Pemesanan_Tiket;
 use App\Models\User;
 use App\Models\Jadwal;
 use App\Models\Titik_Jemput_Turun;
+use Carbon\Carbon;
+use App\Mail\BookingConfirmedMail;
+use Illuminate\Support\Facades\Mail;
 
 class Pemesanan_TiketController extends Controller
 {
@@ -15,8 +18,25 @@ class Pemesanan_TiketController extends Controller
      */
     public function index()
     {
-        // Ambil data pemesanan tiket beserta relasi user, jadwal, titik jemput
-        $pemesanan_tiket = Pemesanan_Tiket::with(['user', 'jadwal.rute', 'jadwal.kendaraan', 'titikJemput'])->get();
+        // ubah pending → expired (lebih dari 30 menit)
+        Pemesanan_Tiket::where('status', 'Pending')
+            ->where('created_at', '<', Carbon::now()->subMinutes(30))
+            ->update([
+                'status' => 'Expired'
+            ]);
+
+        // hapus otomatis expired setelah 10 meniti
+        Pemesanan_Tiket::where('status', 'Expired')
+            ->where('updated_at', '<', Carbon::now()->subMinutes(10))
+            ->delete();
+
+        $pemesanan_tiket = Pemesanan_Tiket::with([
+            'user',
+            'jadwal.rute',
+            'jadwal.kendaraan'
+        ])
+        ->orderBy('created_at','desc')
+        ->get();
 
         return view('admin.pemesanan_tiket.index', compact('pemesanan_tiket'));
     }
@@ -111,8 +131,7 @@ class Pemesanan_TiketController extends Controller
 
         $pemesanan->update($request->all());
 
-        return redirect()->route('pemesanan_tiket.index')
-                         ->with('success', 'Data pemesanan tiket berhasil diperbarui!');
+        return redirect()->route('pemesanan_tiket.index')->with('success', 'Data pemesanan tiket berhasil diperbarui!');
     }
 
     /**
@@ -124,6 +143,20 @@ class Pemesanan_TiketController extends Controller
         $pemesanan->delete();
 
         return redirect()->route('pemesanan_tiket.index')
-                         ->with('success', 'Data pemesanan tiket berhasil dihapus!');
+        ->with('success', 'Data pemesanan tiket berhasil dihapus!');
+    }
+
+    public function konfirmasi($id)
+    {
+        $pemesanan = Pemesanan_Tiket::with('user')->findOrFail($id);
+
+        $pemesanan->status = 'Lunas';
+        $pemesanan->save();
+
+        // Kirim email ke customer
+        Mail::to($pemesanan->user->email)
+            ->send(new BookingConfirmedMail($pemesanan));
+
+        return redirect()->back()->with('success','Pembayaran dikonfirmasi & Email terkirim');
     }
 }

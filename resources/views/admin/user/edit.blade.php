@@ -16,7 +16,7 @@
 
     {{-- FORM --}}
     <div class="bg-white p-6 rounded-xl shadow-md">
-        <form action="{{ url('/user/update/'.$user->id) }}" method="POST" class="space-y-6 font-medium text-slate-700">
+        <form id="formEditUser" action="{{ url('/user/update/'.$user->id) }}" method="POST" class="space-y-6 font-medium text-slate-700">
             @csrf
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -66,15 +66,92 @@
                    style="margin-right: 15px" class="px-4 py-2 text-sm font-semibold text-gray-700 bg-gray-200 rounded-lg hover:bg-gray-300">
                    Batal
                 </a>
-                <button style="background-color: #5E72E4;" type="submit"
-                        class="px-4 py-2 text-sm font-semibold text-white bg-blue-600 rounded-lg hover:bg-blue-700">
+                <button type="button"
+                        onclick="confirmSave()"
+                        style="background-color: #5E72E4;"
+                        class="px-4 py-2 text-sm font-semibold text-white rounded-lg hover:bg-blue-700">
                     Simpan
                 </button>
             </div>
 
         </form>
     </div>
-
 </div>
+<style>
+    .swal2-actions {
+    gap: 10px;
+    }
+
+    /* Base style semua tombol swal */
+    .swal2-actions button {
+    min-width: 120px;
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 14px;
+    transition: all 0.2s ease-in-out;
+    border: none;
+    cursor: pointer;
+    }
+
+    /* Tombol Simpan */
+    .swal-btn-save {
+    background-color: #5E72E4;
+    color: #ffffff;
+    box-shadow: 0 4px 10px rgba(94, 114, 228, 0.3);
+    }
+
+    .swal-btn-save:hover {
+    background-color: #324cdd;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(94, 114, 228, 0.4);
+    }
+    .swal-btn-edit{
+        background-color: #10b981;
+        color: #ffffff;
+        box-shadow: 0 4px 10px rgba(16, 185, 129, 0.3);
+    }
+    .swal-btn-edit:hover {
+    background-color: #069266;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(16, 185, 129, 0.4);
+    }
+    .swal-btn-cancel {
+    background-color: #e5e7eb;
+    color: #374151;
+    box-shadow: 0 4px 10px rgba(209, 213, 219, 0.3);
+    }
+
+    .swal-btn-cancel:hover {
+    background-color: #c3c6ca;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(209, 213, 219, 0.4);
+    }
+
+</style>
+<script>
+    function confirmSave() {
+    Swal.fire({
+        title: 'Simpan Perubahan?',
+        text: 'Yakin ingin menyimpan perubahan data user ini?',
+        icon: 'question',
+        showCancelButton: true,
+        confirmButtonText: 'Ya, Simpan',
+        cancelButtonText: 'Batal',
+        reverseButtons: true,
+        customClass: {
+        confirmButton: 'swal-btn-edit',
+        cancelButton: 'swal-btn-cancel'
+        },
+        buttonsStyling: false
+    }).then((result) => {
+        if (result.isConfirmed) {
+        document.getElementById('formEditUser').submit();
+        }
+    });
+    }
+
+</script>
+
 
 @endsection

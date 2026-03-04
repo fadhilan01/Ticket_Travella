@@ -10,11 +10,70 @@
   .badge-delete {
     background-color: #ef4444; 
     color: white;
-  }  
-  .badge-balik {
-    background-color: #4bd832; 
-    color: white;
   }
+    .swal2-styled.swal2-confirm {
+      background-color: #f59f0a;
+      color: white;
+      font-weight: bold;
+      border-radius: 8px;
+      padding: 8px 20px;
+      margin: 0 5px;
+      border: none;
+      box-shadow: 0 3px 6px rgba(255, 204, 19, 0.744);
+      transition: 0.2s;
+  }
+  .swal2-styled.swal2-confirm:hover {
+      background-color: #f5740a; 
+      transform: scale(1.05);
+  }
+
+  .swal2-confirm-delete {
+      background-color: #e73b3b; /* merah */
+      color: white;
+      font-weight: bold;
+      border-radius: 8px;
+      padding: 8px 20px;
+      margin: 0 5px;
+      border: none;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+      transition: 0.2s;
+  }
+  .swal2-confirm-delete:hover {
+      background-color: #8c1d1d; 
+      transform: scale(1.05);
+  }
+  .swal2-cancel-custom {
+    background-color: #6B7280; 
+    color: white;
+    font-weight: bold;
+    border-radius: 8px;
+    padding: 8px 20px;
+    margin: 0 5px;
+    border: none;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+    transition: 0.2s;
+  }
+  .swal2-cancel-custom:hover {
+      background-color: #4B5563;
+      transform: scale(1.05);
+  }
+
+  .swal2-styled.swal2-cancel {
+      background-color: #6B7280; 
+      color: white;
+      font-weight: bold;
+      border-radius: 8px;
+      padding: 8px 20px;
+      margin: 0 5px;
+      border: none;
+      box-shadow: 0 3px 6px rgba(122, 121, 121, 0.648);
+      transition: 0.2s;
+  }
+  .swal2-styled.swal2-cancel:hover {
+    background-color: #4B5563; 
+    transform: scale(1.05);
+  }
+
 </style>
 
 <div class="w-full px-6 py-6 mx-auto">
@@ -34,14 +93,23 @@
       </div>
       
       <div class="flex items-center gap-3 mt-2 sm:mt-0">
+            @php
+                $kotaUnik = $rute->unique('kota_asal');
+            @endphp
 
             <select id="filterKota"
-                   style="margin-right:10px; height:40px;" class="px-3 py-2 text-sm border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
+                style="margin-right:10px; height:40px;"
+                class="px-3 py-2 text-sm border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
+
                 <option value="">Semua Kota</option>
-                @foreach($rute as $r)
-                <option value="{{ $r->kota_asal }}">{{ $r->kota_asal }}</option>
+
+                @foreach($kotaUnik as $r)
+                    <option value="{{ $r->kota_asal }}">
+                        {{ $r->kota_asal }}
+                    </option>
                 @endforeach
             </select>
+
 
             <div class="relative w-56 md:w-64">
                 <span class="absolute inset-y-0 left-0 flex items-center justify-center w-10 text-slate-400 pointer-events-none">
@@ -58,13 +126,14 @@
 
   <div class="relative flex flex-col bg-white shadow-soft-xl rounded-2xl">
 
-    <div class="p-6 pb-0 mb-0 bg-white rounded-t-2xl border-b">
+    <div class="p-6 pb-0 mb-0 bg-white rounded-t-2xl  ">
       <div class="flex items-center justify-between">
         <h6 class="mb-0">Data Titik Jemput Turun</h6>
         <a href="{{ url('/titik_jemput_turun/create') }}" class="inline-block px-4 py-2 text-xs font-bold text-white uppercase rounded-lg bg-blue-500 hover:bg-blue-600">
           + Tambah Titik Jemput Terun
         </a>
       </div>
+      <hr style="border-top: 2px solid #85888d; margin-top:16px; margin-bottom: 2px;" />
     </div>
 
     <div class="flex-auto p-6 px-0 pt-0 pb-2">
@@ -89,15 +158,18 @@
                 <td class="px-6 py-3 text-sm font-semibold text-slate-700">{{ $data->nama_titik }}</td>
                 <td class="px-6 py-3 text-sm font-semibold text-slate-700">{{ $data->alamat }}</td>
 
-                {{-- Aksi --}}
                 <td class="px-6 py-3 text-sm text-center space-x-2">
-                    <a href="{{ url('/titik_jemput_turun/edit/'.$data->id_titik_jemput_turun) }}" class="inline-flex items-center gap-1 px-3 py-1 text-xs font-semibold rounded-lg badge-edit hover:opacity-90 transition">
-                        <i class="fa fa-edit"></i> Edit
-                    </a>
-                    <a href="{{ url('/titik_jemput_turun/destroy/'.$data->id_titik_jemput_turun) }}" class="inline-flex items-center gap-1 px-3 py-1 text-xs font-semibold rounded-lg badge-delete hover:opacity-90 transition"
-                    onclick="return confirm('Yakin hapus data?')">
-                        <i class="fa fa-trash"></i> Hapus
-                    </a>
+                  <button 
+                      class="inline-flex items-center gap-1 px-3 py-1 text-xs font-semibold rounded-lg badge-edit hover:opacity-90 transition edit-btn" 
+                      data-url="{{ url('/titik_jemput_turun/edit/'.$data->id_titik_jemput_turun) }}">
+                      <i class="fa fa-edit"></i> Edit
+                  </button>
+
+                  <button 
+                      class="inline-flex items-center gap-1 px-3 py-1 text-xs font-semibold rounded-lg badge-delete hover:opacity-90 transition delete-btn" 
+                      data-url="{{ url('/titik_jemput_turun/destroy/'.$data->id_titik_jemput_turun) }}">
+                      <i class="fa fa-trash"></i> Hapus
+                  </button>
                 </td>
             </tr>
             @empty
@@ -144,8 +216,78 @@
         searchInput.addEventListener('input', applyFilter);
         filterKota.addEventListener('change', applyFilter);
     });
+
+    // Tombol Edit
+    document.querySelectorAll('.edit-btn').forEach(button => {
+        button.addEventListener('click', function() {
+            const url = this.dataset.url;
+            Swal.fire({
+                title: 'Edit Data?',
+                text: "Anda yakin akan mengedit data inii!",
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonText: 'Ya, Edit!',
+                cancelButtonText: 'Batal',
+                buttonsStyling: true,
+                reverseButtons: true
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    Swal.fire({
+                        title: 'Loading...',
+                        allowOutsideClick: false,
+                        didOpen: () => {
+                            Swal.showLoading();
+                            window.location.href = url;
+                        }
+                    });
+                }
+            });
+        });
+    });
+
+    document.querySelectorAll('.delete-btn').forEach(button => {
+        button.addEventListener('click', function() {
+            const url = this.dataset.url;
+            Swal.fire({
+                title: 'Yakin hapus data?',
+                text: "Data yang dihapus tidak bisa dikembalikan!",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Ya, Hapus!',
+                cancelButtonText: 'Batal',
+                reverseButtons: true,
+                buttonsStyling: false,
+                customClass: {
+                    confirmButton: 'swal2-confirm-delete', 
+                    cancelButton: 'swal2-cancel-custom'
+                }
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    Swal.fire({
+                        title: 'Menghapus...',
+                        allowOutsideClick: false,
+                        didOpen: () => {
+                            Swal.showLoading();
+                            window.location.href = url;
+                        }
+                    });
+                }
+            });
+        });
+    });
+
 </script>
 
-
+@if(session('success'))
+<script>
+  Swal.fire({
+    icon: 'success',
+    title: 'Berhasil!',
+    text: '{{ session('success') }}',
+    timer: 4000,
+    showConfirmButton: false
+  });
+</script>
+@endif
 
 @endsection

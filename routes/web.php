@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\Customer\AccountController;
 use App\Http\Controllers\JadwalController;
 use App\Http\Controllers\KendaraanController;
 use App\Http\Controllers\Pemesanan_TiketController;
@@ -9,7 +10,12 @@ use App\Http\Controllers\SesiController;
 use App\Http\Controllers\Titik_Jemput_TurunController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\Customer\TicketController;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\LaporanController;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Auth;
+use App\Models\Pemesanan_Tiket;
+use Illuminate\Support\Facades\Mail;
 
 // Route::get('/', function () {
 //     return view('template.layout_admin');
@@ -18,6 +24,10 @@ use Illuminate\Support\Facades\Route;
 Route::middleware(['guest'])->group(function () {
     Route::get('/', [SesiController::class, 'index'])->name('login');
     Route::post('/', [SesiController::class, 'login']);
+
+    //bagian Registrasi
+    Route::get('/register', [SesiController::class, 'registerPage'])->name('register');
+    Route::post('/register', [SesiController::class, 'register']);
 });
 Route::get('/home', function() {
     return redirect('/admin');
@@ -26,9 +36,11 @@ Route::get('/home', function() {
 
 Route::middleware('auth')->group(function(){
     Route::get('/admin', [AdminController::class, 'index']);
-    Route::get('/admin/admin', [AdminController::class, 'admin'])->middleware('userAkses:admin');
-    Route::get('/admin/customer', [AdminController::class, 'customer'])->middleware('userAkses:customer');
+    Route::get('/dashboard', [AdminController::class, 'admin'])->middleware('userAkses:admin');
+    Route::get('/customer', [AdminController::class, 'customer'])->middleware('userAkses:customer');
 
+    //dashboard
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard.index');
 
     //user
     Route::get('/user', [UserController::class, 'index']);
@@ -78,7 +90,12 @@ Route::middleware('auth')->group(function(){
     Route::get('/pemesanan_tiket/edit/{id}', [Pemesanan_TiketController::class, 'edit'])->name('pemesanan_tiket.edit');
     Route::post('/pemesanan_tiket/update/{id}', [Pemesanan_TiketController::class, 'update'])->name('pemesanan_tiket.update');
     Route::get('/pemesanan_tiket/destroy/{id}', [Pemesanan_TiketController::class, 'destroy'])->name('pemesanan_tiket.destroy');
+    Route::get('/pemesanan_tiket/konfirmasi/{id}', [Pemesanan_TiketController::class, 'konfirmasi'])->name('pemesanan_tiket.konfirmasi');
 
+    //laporan
+    Route::get('/laporan/penjualan-tiket', [LaporanController::class, 'penjualanBulananTiket'])->name('laporan.index');
+    Route::get('/laporan/penjualan-tiket/cetak', [LaporanController::class, 'cetakPDF'])->name('laporan.cetak_pdf');
+    
     Route::post('/logout', [SesiController::class, 'logout'])->name('logout');
 });
 
@@ -89,18 +106,57 @@ Route::prefix('customer')->name('customer.')->group(function () {
     Route::get('/ticket', [TicketController::class, 'index'])->name('ticket.index');
     Route::post('/ticket/jadwal', [TicketController::class, 'jadwal'])->name('ticket.jadwal');
 
-    //sementara tidak berguna
-    Route::get('/ticket/checkout/{id}', [TicketController::class, 'checkout'])->name('ticket.checkout');
-    Route::post('/ticket/store', [TicketController::class, 'store'])->name('ticket.store');
-    Route::get('/ticket/download', [TicketController::class, 'downloadTickets'])->name('ticket.download');
-    Route::get('/ticket/invoice/{id}', [TicketController::class, 'invoice'])->name('ticket.invoice');
-
     Route::get('/get-tujuan', [TicketController::class, 'getTujuan'])->name('getTujuan');
     Route::get('/pilih-kursi/{id_jadwal}', [TicketController::class, 'pilihKursi'])->name('ticket.pilih_kursi');
     Route::get('/detail-pesanan/{jadwal}', [TicketController::class, 'detail'])->name('ticket.detail');
 
+    Route::post('/ticket/store', [TicketController::class, 'storeBooking'])->name('ticket.storeBooking');
+    Route::get('/ticket/rincian/{id}', [TicketController::class, 'rincianTiket'])->name('ticket.rincian');
+    Route::get('/ticket/qr/{kode}', [TicketController::class, 'qr'])->name('ticket.qr');
 
+    Route::get('/riwayat-ticket', [TicketController::class, 'riwayat'])->name('ticket.riwayat');
+
+    Route::get('/cek-status/{id}', function($id){
+
+        $p = Pemesanan_Tiket::find($id);
+
+        return response()->json([
+        'status'=>$p->status
+        ]);
+
+    });
+    Route::get('/eticket/{id}', [TicketController::class, 'eticket'])->name('ticket.eticket');
+    Route::get('/eticket/download/{id}', [TicketController::class, 'downloadEticket'])->name('ticket.eticket_pdf');
+
+
+    Route::get('/about', [TicketController::class, 'about'])->name('about.index');
+    Route::get('/contact', [TicketController::class, 'contact'])->name('contact.index');
+    Route::get('/outlet', [TicketController::class, 'outlet'])->name('outlet.index');
 
 });
 
 
+Route::middleware(['auth'])->group(function () {
+    // Halaman akun
+    Route::get('/account', [AccountController::class, 'index'])->name('customer.account');
+
+    // Update password
+    Route::post('/account/password', [AccountController::class, 'updatePassword'])->name('customer.account.password');
+});
+
+
+
+
+
+
+
+
+
+Route::get('/test-mail', function () {
+    Mail::raw('Test email dari Travella 🚐', function ($message) {
+        $message->to('test@test.com')
+                ->subject('Test Email Travella');
+    });
+
+    return 'Email berhasil dikirim!';
+});

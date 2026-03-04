@@ -11,7 +11,16 @@ class Pemesanan_Tiket extends Model
     protected $table = 'pemesanan_tiket';
     protected $connection = 'mysql';
     protected $primaryKey = 'id_pemesanan_tiket';
-    protected $fillable = array('id_user', 'id_jadwal', 'id_titik_jemput_turun', 'jumlah_tiket_dipesan', 'nomor_kursi_dipilih', 'kode_booking', 'total_harga', 'nama_penumpang', 'status');
+    protected $fillable = array(
+        'id_user',
+        'id_jadwal',
+        'id_titik_jemput_turun',
+        'jumlah_tiket_dipesan',
+        'nomor_kursi_dipilih',
+        'kode_booking',
+        'total_harga',
+        'nama_penumpang',
+        'status');
     public $timestamps = true;
 
     public function user() {

@@ -28,21 +28,24 @@
     </div>
 
     <div class="flex-auto p-6">
-      <form action="{{ url('/titik_jemput_turun/store') }}" method="POST">
+      <form id="createForm" action="{{ url('/titik_jemput_turun/store') }}" method="POST">
         @csrf
 
         <div class="mb-4">
             <label class="block mb-1 text-sm font-semibold text-slate-700">Kota</label>
-            <select name="id_rute"
-                class="w-full px-4 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-                required>
+            @php
+                $kotaUnik = $rute->unique('kota_asal');
+            @endphp
+
+            <select name="id_rute" class="w-full px-4 py-2 text-sm border rounded-lg" required>
                 <option value="">-- Pilih Kota --</option>
-                @foreach ($rute as $r)
-                <option value="{{ $r->id_rute }}">
-                    {{ $r->kota_asal }}
-                </option>
+                @foreach ($kotaUnik as $r)
+                    <option value="{{ $r->id_rute }}">
+                        {{ $r->kota_asal }}
+                    </option>
                 @endforeach
             </select>
+
         </div>
 
         <div class="mb-4">
@@ -66,7 +69,7 @@
             Kembali
           </a>
 
-          <button type="submit"
+          <button id="submitBtn" type="submit"
             class="px-4 py-2 text-xs font-bold text-white uppercase rounded-lg bg-blue-500 hover:bg-blue-600">
             Simpan
           </button>
@@ -74,9 +77,79 @@
 
       </form>
     </div>
-
   </div>
-
 </div>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.getElementById('createForm');
+    const submitBtn = document.getElementById('submitBtn');
+
+    submitBtn.addEventListener('click', function(e) {
+        e.preventDefault(); // hentikan submit default
+
+        Swal.fire({
+            title: 'Apakah Anda yakin ingin menambahkan data ini?',
+            icon: 'question',
+            showCancelButton: true,
+            confirmButtonText: 'Ya, Tambah',
+            cancelButtonText: 'Batal',
+            reverseButtons: true,
+            customClass: {
+                confirmButton: 'swal2-confirm-save',
+                cancelButton: 'swal2-cancel-save'
+            },
+            buttonsStyling: false
+        }).then((result) => {
+            if(result.isConfirmed){
+                Swal.fire({
+                    title: 'Menyimpan...',
+                    text: 'Tunggu sebentar',
+                    allowOutsideClick: false,
+                    didOpen: () => {
+                        Swal.showLoading();
+                        setTimeout(() => {
+                            form.submit(); // submit form setelah loading
+                        }, 200);
+                    }
+                });
+            }
+        });
+    });
+});
+</script>
+
+<style>
+.swal2-confirm-save {
+    background-color: #32ca6a;
+    color: white;
+    font-weight: bold;
+    margin-left: 8px;
+    border-radius: 8px;
+    padding: 8px 20px;
+    border: none;
+    box-shadow: 0 3px 6px rgba(47, 252, 190, 0.648);
+    transition: 0.2s;
+}
+.swal2-confirm-save:hover {
+    background-color: #1cb376;
+    transform: scale(1.05);
+}
+.swal2-cancel-save {
+    background-color: #6B7280;
+    color: white;
+    font-weight: bold;
+    border-radius: 8px;
+    padding: 8px 20px;
+    border: none;
+    box-shadow: 0 3px 6px rgba(107, 114, 128, 0.4);
+    transition: 0.2s;
+}
+.swal2-cancel-save:hover {
+    background-color: #5A6268;
+    transform: scale(1.05);
+}
+</style>
 
 @endsection

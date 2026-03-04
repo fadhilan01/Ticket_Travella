@@ -100,13 +100,45 @@
 
       <div class="flex justify-end mt-6 gap-2">
         <a href="{{ url('/jadwal') }}" class="mr-2 px-4 py-2 text-xs font-bold text-white bg-slate-500 rounded-lg">Batal</a>
-        <button class="px-4 py-2 text-xs font-bold text-white bg-blue-500 rounded-lg">Update</button>
+        <button type="button" id="btn-update" class="px-4 py-2 text-xs font-bold text-white bg-blue-500 rounded-lg">Update</button>
       </div>
 
     </form>
 
   </div>
 </div>
+
+<style>
+/* Custom style tombol SweetAlert2 */
+.swal2-confirm {
+    background-color: #2563eb !important; /* biru */
+    color: #fff !important;
+    font-weight: 600;
+    padding: 0.5rem 1.5rem;
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 6px rgba(65, 177, 247, 0.728);
+}
+.swal2-confirm:hover {
+    background-color: #1e40af !important; /* biru gelap */
+    transform: scale(1.05);
+    transition: background-color 0.3s, transform 0.3s;
+
+}
+
+.swal2-cancel {
+    background-color: #ef4444 !important; /* merah */
+    color: #fff !important;
+    font-weight: 600;
+    padding: 0.5rem 1.5rem;
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 6px rgba(239, 68, 68, 0.728);
+}
+.swal2-cancel:hover {
+    background-color: #b91c1c !important; /* merah gelap */
+    transform: scale(1.05);
+    transition: background-color 0.3s, transform 0.3s;
+}
+</style>
 
 <script>
 function formatRupiah(angka) {
@@ -154,6 +186,40 @@ function formatRupiah(angka) {
   // 🔥 Saat pertama kali load edit page
   loadRute();
   loadKendaraan();
+
+
+
+  const btnUpdate = document.getElementById('btn-update');
+  const form = btnUpdate.closest('form'); // ambil form parent
+
+  btnUpdate.addEventListener('click', function(e) {
+    e.preventDefault(); // hentikan submit otomatis
+
+    Swal.fire({
+      title: 'Apakah Anda yakin?',
+      text: "Data jadwal akan diperbarui!",
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#3085d6',
+      cancelButtonColor: '#d33',
+      confirmButtonText: 'Ya, perbarui!',
+      cancelButtonText: 'Batal',
+      reverseButtons: true
+    }).then((result) => {
+      if(result.isConfirmed){
+          // Tampilkan loading sebelum submit
+          Swal.fire({
+              title: 'Menyimpan...',
+              text: 'Tunggu sebentar',
+              allowOutsideClick: false,
+              didOpen: () => {
+                  Swal.showLoading();
+                  setTimeout(() => form.submit(), 300); // submit normal
+              }
+          });
+      }
+    })
+  });
 </script>
 
 

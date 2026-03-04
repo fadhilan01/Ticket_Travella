@@ -61,7 +61,7 @@ class JadwalController extends Controller
             'total_harga' => $totalHarga,
         ]);
 
-        return redirect('/jadwal');
+        return redirect('/jadwal')->with('success', 'Jadwal berhasil ditambahkan');
     }
 
     /**
@@ -112,7 +112,7 @@ class JadwalController extends Controller
             'total_harga' => $totalHarga,
         ]);
 
-        return redirect('jadwal');
+        return redirect('jadwal')->with('success', 'Jadwal berhasil diperbarui');
     }
 
     /**
@@ -123,6 +123,6 @@ class JadwalController extends Controller
         $jadwal = Jadwal::findOrFail($id);
         $jadwal->delete();
 
-        return redirect('jadwal');
+        return redirect('jadwal')->with('success', 'Jadwal berhasil dihapus');
     }
 }
